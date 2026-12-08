@@ -1,0 +1,15 @@
+{
+  "entity_sounds": {
+    "entities": {
+      "guardvillager:guard_villager": {
+        "volume": 1.0,
+        "pitch": [0.9, 1.1],
+        "events": {
+          "ambient": { "sound": "mob.villager.idle" },
+          "hurt": { "sound": "mob.villager.hit" },
+          "death": { "sound": "mob.villager.death" }
+        }
+      }
+    }
+  }
+}
