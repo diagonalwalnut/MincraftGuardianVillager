@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.guard_villager.root": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "animations": [
+            "controller_humanoid_base_pose",
+            "controller_look_at_target",
+            "controller_move",
+            "controller_riding",
+            "controller_attack",
+            "controller_bob"
+          ],
+          "transitions": [
+            { "aiming": "query.has_target && query.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow')" }
+          ]
+        },
+        "aiming": {
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "animations": [
+            "controller_humanoid_base_pose",
+            "controller_look_at_target",
+            "controller_move",
+            "controller_bob",
+            "bow_aim"
+          ],
+          "transitions": [
+            { "default": "!query.has_target || !query.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow')" }
+          ]
+        }
+      }
+    }
+  }
+}
