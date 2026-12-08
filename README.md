@@ -14,7 +14,7 @@ An armed villager that guards villages. Works on Bedrock for Windows, consoles, 
 
 ## Install and test
 
-1. Build the add-on (needs Python 3; Pillow only if you want to regenerate textures): `python3 tools/build.py`. This validates every JSON file and writes `dist/GuardVillager.mcaddon` (plus separate `.mcpack` files). You can also grab the `.mcaddon` from the PR/Release if one is attached.
+1. Build the add-on (needs Python 3; Pillow only if you want to regenerate textures): `python3 tools/build.py`. This validates every JSON file and writes `dist/GuardVillager.mcaddon` (plus separate `.mcpack` files). Prebuilt files are committed in [`releases/`](releases/) (`GuardVillager.mcaddon` imports both packs; the `.mcpack` files are the packs separately). Rebuild and copy `dist/*` into `releases/` after changing anything.
 2. **Windows:** double-click `GuardVillager.mcaddon`; Minecraft imports both packs.
 3. Create or edit a world: **Behavior Packs** and **Resource Packs** -> activate *Guard Villager*. No experiments need to be turned on. Use a world with a village (or a flat world with `/structure`/a village seed).
 4. Test: Creative inventory -> Spawn Eggs -> *Guard Villager*; or `/summon guardvillager:guard_villager`. Stand near a village for a minute or two to see natural spawns. See the checklist below.
