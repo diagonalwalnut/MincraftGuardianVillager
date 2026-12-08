@@ -1,0 +1,54 @@
+# Guard Villager (Minecraft Bedrock add-on)
+
+An armed villager that guards villages. Works on Bedrock for Windows, consoles, mobile, Realms and dedicated servers (add-ons are not usable on Java Edition).
+
+## What it does
+
+- **Spawning:** a Guard Villager spawn egg (unlimited), and natural spawning near villages (max 2 natural guards per village).
+- **Gear:** randomly spawns with a sword/axe or a bow, random armor pieces (leather up to iron), and melee guards sometimes carry a shield. Gear never wears out and is never dropped.
+- **Combat:** attacks every hostile mob except creepers (also ignores endermen, wardens and withers so it doesn't get itself killed). Zombies, skeletons and other mobs that hunt villagers or iron golems hunt it back. Defends villagers from players like an iron golem.
+- **Strength:** 50 health and 3.5-10.5 melee damage (half an iron golem). Arrows use normal arrow damage.
+- **Territory:** village dweller/defender like an iron golem, patrols through the village all day, wanders within a 32-block home radius, and returns to it.
+- **Healing:** eats bread from its own small inventory when hurt, and players can feed it bread. No commands, no trading, no follow.
+- **Look:** villager head and nose on a humanoid body wearing a blue guard tabard, so armor and held items render.
+
+## Install and test
+
+1. Build the add-on (needs Python 3; Pillow only if you want to regenerate textures): `python3 tools/build.py`. This validates every JSON file and writes `dist/GuardVillager.mcaddon` (plus separate `.mcpack` files). You can also grab the `.mcaddon` from the PR/Release if one is attached.
+2. **Windows:** double-click `GuardVillager.mcaddon`; Minecraft imports both packs.
+3. Create or edit a world: **Behavior Packs** and **Resource Packs** -> activate *Guard Villager*. No experiments need to be turned on. Use a world with a village (or a flat world with `/structure`/a village seed).
+4. Test: Creative inventory -> Spawn Eggs -> *Guard Villager*; or `/summon guardvillager:guard_villager`. Stand near a village for a minute or two to see natural spawns. See the checklist below.
+5. **Consoles / Realms / servers:** consoles cannot import add-ons directly. Activate both packs on a world on PC, upload the world to a Realm (or a hosted server), and play it on console. On a Bedrock Dedicated Server copy `BP` and `RP` into `development_behavior_packs` and `development_resource_packs` (or the world's `behavior_packs`/`resource_packs` and list them in the world's pack JSON files).
+
+Manual folder install (development): copy `BP` and `RP` to `.../minecraftWorlds/<world>/` pack folders or the `development_*_packs` folders under `com.mojang`.
+
+## Test checklist
+
+- Egg spawns many guards; `/summon` works.
+- Across ~50 spawns the gear mix looks right (nothing above iron), melee/bow mix about 65/35.
+- Hit a villager as a player: the guard attacks you. A normal player is not attacked.
+- Zombies/skeletons fight it; creepers are ignored.
+- It patrols within the village and returns after being pushed away.
+- Natural spawns stop at 2 per village (standing near a village for several minutes).
+- Hurt it (`/damage @e[type=guardvillager:guard_villager] 20`): it eats bread and heals; with no bread it does not.
+- Retest after each Minecraft update.
+
+## Design notes and known limitations
+
+- **Stable APIs only:** entity JSON `format_version` 1.21.0, `@minecraft/server` 1.16.0 (stable, no Beta APIs), no experiments, so achievements stay enabled.
+- **Natural spawns use a script, not spawn rules.** Bedrock spawn rules have no per-village cap, and no stable village API exists. Every 10 seconds the script looks for villagers within 48 blocks of each player and, if fewer than 2 script-spawned guards (tagged `gv_natural`) are within 64 blocks of that villager, spawns one. Only loaded chunks are counted, so the "village" is approximated by a radius. Guards spawned by egg or `/summon` are never counted and are unlimited.
+- **Shield blocking is an approximation:** a guard holding a shield negates about 35% of melee and projectile hits (script). The shield is given by script shortly after spawn.
+- **Weapon damage:** Bedrock mobs use the entity's `attack` damage, not the held weapon's damage, so swords are visual. Damage stays at half an iron golem regardless of weapon.
+- **Who hunts guards:** guards carry the `villager` and `irongolem` families, so mobs that target those do target guards. Mobs that never target villagers or golems in vanilla (spiders, endermen, witches) won't, without overriding vanilla files (not done, to avoid add-on conflicts).
+- Arrows from bow guards can hit villagers and players, like skeletons and pillagers.
+- Mutual `minecraft:entity_spawned` randomization means gear is chosen once at spawn and persists.
+- Armor rendering relies on vanilla attachables (`enable_attachables`) and humanoid bone names in `RP/models/entity/guard_villager.geo.json`. This is the least-tested part; if armor looks off in your version, that file is the place to adjust.
+- Tuning: health and damage are in `BP/entities/guard_villager.json` (`minecraft:health`, `minecraft:attack`); caps and chances are constants at the top of `BP/scripts/main.js`.
+
+## Layout
+
+```
+BP/      behavior pack (entity, loot tables, script)
+RP/      resource pack (model, texture, animations, sounds, lang)
+tools/   build.py (validate + package), make_textures.py (regenerate art)
+```
