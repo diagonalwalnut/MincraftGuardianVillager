@@ -7,10 +7,10 @@ An armed villager that guards villages. Works on Bedrock for Windows, consoles, 
 - **Spawning:** a Guard Villager spawn egg (unlimited), and natural spawning near villages (max 2 natural guards per village).
 - **Gear:** randomly spawns with a sword/axe or a bow, random armor pieces (leather up to iron), and melee guards sometimes carry a shield. Gear never wears out and is never dropped.
 - **Combat:** attacks every hostile mob except creepers (also ignores endermen, wardens and withers so it doesn't get itself killed). Zombies, skeletons and other mobs that hunt villagers or iron golems hunt it back. Defends villagers from players like an iron golem.
-- **Strength:** 50 health and 3.5-10.5 melee damage (half an iron golem). Arrows use normal arrow damage.
+- **Strength:** 33 health and 2.33-7 melee damage (a third less than the first version, about a third of an iron golem). Arrows use normal arrow damage.
 - **Territory:** village dweller/defender like an iron golem, patrols through the village all day, wanders within a 32-block home radius, and returns to it.
 - **Healing:** eats bread from its own small inventory when hurt, and players can feed it bread. No commands, no trading, no follow.
-- **Look:** villager head and nose on a humanoid body wearing a blue guard tabard, so armor and held items render.
+- **Look:** vanilla-villager proportions (bald head, brow, long nose, robe) with separate arms so weapons swing, wearing a navy guard tabard; armor and held items render on top. Melee guards swing their weapon on hits and bow guards draw the bow when shooting.
 
 ## Install and test
 
@@ -38,7 +38,7 @@ Manual folder install (development): copy `BP` and `RP` to `.../minecraftWorlds/
 - **Stable APIs only:** entity JSON `format_version` 1.21.0, `@minecraft/server` 1.16.0 (stable, no Beta APIs), no experiments, so achievements stay enabled.
 - **Natural spawns use a script, not spawn rules.** Bedrock spawn rules have no per-village cap, and no stable village API exists. Every 10 seconds the script looks for villagers within 48 blocks of each player and, if fewer than 2 script-spawned guards (tagged `gv_natural`) are within 64 blocks of that villager, spawns one. Only loaded chunks are counted, so the "village" is approximated by a radius. Guards spawned by egg or `/summon` are never counted and are unlimited.
 - **Shield blocking is an approximation:** a guard holding a shield negates about 35% of melee and projectile hits (script). The shield is given by script shortly after spawn.
-- **Weapon damage:** Bedrock mobs use the entity's `attack` damage, not the held weapon's damage, so swords are visual. Damage stays at half an iron golem regardless of weapon.
+- **Weapon damage:** Bedrock mobs use the entity's `attack` damage, not the held weapon's damage, so swords are visual. Damage is the same regardless of weapon.
 - **Who hunts guards:** guards carry the `villager` and `irongolem` families, so mobs that target those do target guards. Mobs that never target villagers or golems in vanilla (spiders, endermen, witches) won't, without overriding vanilla files (not done, to avoid add-on conflicts).
 - Arrows from bow guards can hit villagers and players, like skeletons and pillagers.
 - Mutual `minecraft:entity_spawned` randomization means gear is chosen once at spawn and persists.
