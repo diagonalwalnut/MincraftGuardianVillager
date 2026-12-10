@@ -6,7 +6,7 @@ An armed villager that guards villages. Works on Bedrock for Windows, consoles, 
 
 - **Spawning:** a Guard Villager spawn egg (unlimited), and natural spawning near villages (max 2 natural guards per village).
 - **Gear:** randomly spawns with a sword/axe or a bow, random armor pieces (leather up to iron), and melee guards sometimes carry a shield. Gear never wears out and is never dropped.
-- **Combat:** attacks every hostile mob except creepers (also ignores endermen, wardens and withers so it doesn't get itself killed). Zombies, skeletons and other mobs that hunt villagers or iron golems hunt it back. Defends villagers from players like an iron golem. Bow guards back away from mobs that get close and keep shooting from range; sword and axe guards charge in.
+- **Combat:** attacks every hostile mob except creepers (also ignores endermen, wardens and withers so it doesn't get itself killed). Zombies, skeletons and other mobs that hunt villagers or iron golems hunt it back. Defends villagers from players like an iron golem. Bow guards slowly step backwards from mobs that get close (still facing and shooting them, via a small script nudge); sword and axe guards charge in.
 - **Strength:** 33 health and 2.33-7 melee damage (a third less than the first version, about a third of an iron golem). Arrows use normal arrow damage.
 - **Territory:** village dweller/defender like an iron golem, patrols through the village all day, wanders within a 32-block home radius, and returns to it.
 - **Healing:** eats bread from its own small inventory when hurt, and players can feed it bread. No commands, no trading, no follow.
@@ -14,10 +14,10 @@ An armed villager that guards villages. Works on Bedrock for Windows, consoles, 
 
 ## Install and test
 
-1. Build the add-on (needs Python 3; Pillow only if you want to regenerate the pack icons): `python3 tools/build.py`. This validates every JSON file and writes `dist/GuardVillager.mcaddon` (plus separate `.mcpack` files). Prebuilt files are committed in [`releases/`](releases/) (`GuardVillager.mcaddon` imports both packs; the `.mcpack` files are the packs separately). To release: bump `VERSION`, run `python3 tools/build.py` (it stamps the version into both manifests and the pack descriptions), then replace the files in `releases/` with `dist/*`.
+1. Build the add-on (needs Python 3; Pillow only if you want to regenerate the pack icons): `python3 tools/build.py`. This validates every JSON file and writes `dist/GuardVillager.mcaddon` (plus separate `.mcpack` files). Prebuilt files are committed in [`releases/`](releases/) (`GuardVillager_vX.Y.Z.mcaddon` imports both packs; the `.mcpack` files are the packs separately). To release: bump `VERSION`, run `python3 tools/build.py` (it stamps the version into both manifests and the pack descriptions), then replace the files in `releases/` with `dist/*`.
 
-**Versioning:** the version lives in `VERSION` and is shown in each pack's description in Minecraft's pack list (*Version 1.2.0. ...*). Pack names and file names never change, because a new name makes Minecraft treat it as a different add-on. Always bump `VERSION` for a new build.
-2. **Windows:** double-click `GuardVillager.mcaddon`; Minecraft imports both packs.
+**Versioning:** the version lives in `VERSION` and is shown in each pack's description in Minecraft's pack list (*Version 1.2.0. ...*). In-game pack names never change, because a new name makes Minecraft treat it as a different add-on; only the download file names carry the version. Always bump `VERSION` for a new build.
+2. **Windows:** double-click `GuardVillager_vX.Y.Z.mcaddon`; Minecraft imports both packs.
 3. Create or edit a world: **Behavior Packs** and **Resource Packs** -> activate *Guard Villager*. No experiments need to be turned on. Use a world with a village (or a flat world with `/structure`/a village seed).
 4. Test: Creative inventory -> Spawn Eggs -> *Guard Villager*; or `/summon guardvillager:guard_villager`. Stand near a village for a minute or two to see natural spawns. See the checklist below.
 5. **Consoles / Realms / servers:** consoles cannot import add-ons directly. Activate both packs on a world on PC, upload the world to a Realm (or a hosted server), and play it on console. On a Bedrock Dedicated Server copy `BP` and `RP` into `development_behavior_packs` and `development_resource_packs` (or the world's `behavior_packs`/`resource_packs` and list them in the world's pack JSON files).

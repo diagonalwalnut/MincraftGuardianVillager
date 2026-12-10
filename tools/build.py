@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validates every JSON file and builds dist/GuardVillager.mcaddon (plus .mcpack files).
 
-Reads the version from the VERSION file and stamps it into both manifests.\nBump VERSION before every build so Minecraft sees a newer pack version. The pack names and\nfile names stay fixed; the version appears in the manifest version and the pack description.\n\nUsage: python3 tools/build.py
+Reads the version from the VERSION file and stamps it into both manifests.\nBump VERSION before every build so Minecraft sees a newer pack version. The in-game pack names stay\nfixed (a changed name makes Minecraft treat it as a new add-on); the version appears in the\nmanifest version, the pack description and the download file names.\n\nUsage: python3 tools/build.py
 """
 import json
 import os
@@ -96,9 +96,10 @@ def main():
     os.makedirs(DIST, exist_ok=True)
     for old in os.listdir(DIST):
         os.remove(os.path.join(DIST, old))
-    write_zip(os.path.join(DIST, "GuardVillager.mcaddon"), PACKS)
-    write_zip(os.path.join(DIST, "GuardVillager_BP.mcpack"), {"BP": PACKS["BP"]})
-    write_zip(os.path.join(DIST, "GuardVillager_RP.mcpack"), {"RP": PACKS["RP"]})
+    v = f"v{version_text}"
+    write_zip(os.path.join(DIST, f"GuardVillager_{v}.mcaddon"), PACKS)
+    write_zip(os.path.join(DIST, f"GuardVillager_BP_{v}.mcpack"), {"BP": PACKS["BP"]})
+    write_zip(os.path.join(DIST, f"GuardVillager_RP_{v}.mcpack"), {"RP": PACKS["RP"]})
     print("JSON valid. Built:", ", ".join(sorted(os.listdir(DIST))))
 
 
