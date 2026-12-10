@@ -12,30 +12,66 @@
         "minecraft:equipment": {
           "table": "loot_tables/entities/guard_melee_gear.json",
           "slot_drop_chance": [
-            { "slot": "slot.weapon.mainhand", "drop_chance": 0 },
-            { "slot": "slot.weapon.offhand", "drop_chance": 0 },
-            { "slot": "slot.armor.head", "drop_chance": 0 },
-            { "slot": "slot.armor.chest", "drop_chance": 0 },
-            { "slot": "slot.armor.legs", "drop_chance": 0 },
-            { "slot": "slot.armor.feet", "drop_chance": 0 }
+            {
+              "slot": "slot.weapon.mainhand",
+              "drop_chance": 0
+            },
+            {
+              "slot": "slot.weapon.offhand",
+              "drop_chance": 0
+            },
+            {
+              "slot": "slot.armor.head",
+              "drop_chance": 0
+            },
+            {
+              "slot": "slot.armor.chest",
+              "drop_chance": 0
+            },
+            {
+              "slot": "slot.armor.legs",
+              "drop_chance": 0
+            },
+            {
+              "slot": "slot.armor.feet",
+              "drop_chance": 0
+            }
           ]
         },
         "minecraft:behavior.melee_attack": {
           "priority": 2,
           "track_target": true,
-          "speed_multiplier": 1.0
+          "speed_multiplier": 1.25
         }
       },
       "guardvillager:ranged": {
         "minecraft:equipment": {
           "table": "loot_tables/entities/guard_ranged_gear.json",
           "slot_drop_chance": [
-            { "slot": "slot.weapon.mainhand", "drop_chance": 0 },
-            { "slot": "slot.weapon.offhand", "drop_chance": 0 },
-            { "slot": "slot.armor.head", "drop_chance": 0 },
-            { "slot": "slot.armor.chest", "drop_chance": 0 },
-            { "slot": "slot.armor.legs", "drop_chance": 0 },
-            { "slot": "slot.armor.feet", "drop_chance": 0 }
+            {
+              "slot": "slot.weapon.mainhand",
+              "drop_chance": 0
+            },
+            {
+              "slot": "slot.weapon.offhand",
+              "drop_chance": 0
+            },
+            {
+              "slot": "slot.armor.head",
+              "drop_chance": 0
+            },
+            {
+              "slot": "slot.armor.chest",
+              "drop_chance": 0
+            },
+            {
+              "slot": "slot.armor.legs",
+              "drop_chance": 0
+            },
+            {
+              "slot": "slot.armor.feet",
+              "drop_chance": 0
+            }
           ]
         },
         "minecraft:shooter": {
@@ -46,25 +82,86 @@
           "attack_interval_min": 1.0,
           "attack_interval_max": 3.0,
           "attack_radius": 15
+        },
+        "minecraft:behavior.avoid_mob_type": {
+          "priority": 1,
+          "ignore_visibility": false,
+          "probability_per_strength": 1.0,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "monster"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "not",
+                    "value": "creeper"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "not",
+                    "value": "enderman"
+                  }
+                ]
+              },
+              "max_dist": 7,
+              "walk_speed_multiplier": 1.0,
+              "sprint_speed_multiplier": 1.3
+            }
+          ]
         }
       }
     },
     "components": {
       "minecraft:type_family": {
-        "family": ["guardvillager", "villager", "irongolem", "mob"]
+        "family": [
+          "guardvillager",
+          "villager",
+          "irongolem",
+          "mob"
+        ]
       },
-      "minecraft:health": { "value": 33, "max": 33 },
-      "minecraft:attack": { "damage": { "range_min": 2.33, "range_max": 7.0 } },
-      "minecraft:movement": { "value": 0.3 },
-      "minecraft:knockback_resistance": { "value": 0.5 },
-      "minecraft:follow_range": { "value": 32 },
-      "minecraft:collision_box": { "width": 0.6, "height": 1.95 },
+      "minecraft:health": {
+        "value": 33,
+        "max": 33
+      },
+      "minecraft:attack": {
+        "damage": {
+          "range_min": 2.33,
+          "range_max": 7.0
+        }
+      },
+      "minecraft:movement": {
+        "value": 0.3
+      },
+      "minecraft:knockback_resistance": {
+        "value": 0.5
+      },
+      "minecraft:follow_range": {
+        "value": 32
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.95
+      },
       "minecraft:physics": {},
-      "minecraft:pushable": { "is_pushable": true, "is_pushable_by_piston": true },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
       "minecraft:persistent": {},
       "minecraft:nameable": {},
       "minecraft:conditional_bandwidth_optimization": {},
-      "minecraft:breathable": { "total_supply": 15, "suffocate_time": 0 },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
       "minecraft:can_climb": {},
       "minecraft:jump.static": {},
       "minecraft:movement.basic": {},
@@ -84,7 +181,10 @@
       "minecraft:healable": {
         "force_use": false,
         "items": [
-          { "item": "minecraft:bread", "heal_amount": 10 }
+          {
+            "item": "minecraft:bread",
+            "heal_amount": 10
+          }
         ]
       },
       "minecraft:dweller": {
@@ -100,12 +200,17 @@
         "restriction_type": "random_movement",
         "restriction_radius": 32
       },
-      "minecraft:behavior.float": { "priority": 0 },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
       "minecraft:behavior.hurt_by_target": {
         "priority": 1,
         "entity_types": {
           "filters": {
-            "test": "is_family", "subject": "other", "operator": "not", "value": "creeper"
+            "test": "is_family",
+            "subject": "other",
+            "operator": "not",
+            "value": "creeper"
           }
         }
       },
@@ -116,8 +221,16 @@
           {
             "filters": {
               "any_of": [
-                { "test": "is_family", "subject": "other", "value": "mob" },
-                { "test": "is_family", "subject": "other", "value": "player" }
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "mob"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "player"
+                }
               ]
             }
           }
@@ -133,11 +246,35 @@
             "max_dist": 24,
             "filters": {
               "all_of": [
-                { "test": "is_family", "subject": "other", "value": "monster" },
-                { "test": "is_family", "subject": "other", "operator": "not", "value": "creeper" },
-                { "test": "is_family", "subject": "other", "operator": "not", "value": "enderman" },
-                { "test": "is_family", "subject": "other", "operator": "not", "value": "warden" },
-                { "test": "is_family", "subject": "other", "operator": "not", "value": "wither" }
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "monster"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "operator": "not",
+                  "value": "creeper"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "operator": "not",
+                  "value": "enderman"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "operator": "not",
+                  "value": "warden"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "operator": "not",
+                  "value": "wither"
+                }
               ]
             }
           }
@@ -148,7 +285,9 @@
         "only_at_night": false,
         "speed_multiplier": 0.6
       },
-      "minecraft:behavior.move_towards_dwelling_restriction": { "priority": 6 },
+      "minecraft:behavior.move_towards_dwelling_restriction": {
+        "priority": 6
+      },
       "minecraft:behavior.random_stroll": {
         "priority": 7,
         "speed_multiplier": 0.6,
@@ -157,15 +296,34 @@
       "minecraft:behavior.look_at_player": {
         "priority": 8,
         "look_distance": 6,
-        "look_time": { "min": 1, "max": 2 }
+        "look_time": {
+          "min": 1,
+          "max": 2
+        }
       },
-      "minecraft:behavior.random_look_around": { "priority": 9 }
+      "minecraft:behavior.random_look_around": {
+        "priority": 9
+      }
     },
     "events": {
       "minecraft:entity_spawned": {
         "randomize": [
-          { "weight": 65, "add": { "component_groups": ["guardvillager:melee"] } },
-          { "weight": 35, "add": { "component_groups": ["guardvillager:ranged"] } }
+          {
+            "weight": 65,
+            "add": {
+              "component_groups": [
+                "guardvillager:melee"
+              ]
+            }
+          },
+          {
+            "weight": 35,
+            "add": {
+              "component_groups": [
+                "guardvillager:ranged"
+              ]
+            }
+          }
         ]
       }
     }
