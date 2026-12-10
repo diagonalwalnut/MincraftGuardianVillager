@@ -110,15 +110,15 @@
                   }
                 ]
               },
-              "max_dist": 4,
-              "walk_speed_multiplier": 1.0,
-              "sprint_speed_multiplier": 1.15
+              "max_dist": 3,
+              "walk_speed_multiplier": 1.5,
+              "sprint_speed_multiplier": 1.5
             }
           ]
         },
         "minecraft:behavior.move_around_target": {
           "priority": 1,
-          "movement_speed": 0.7,
+          "movement_speed": 1.05,
           "destination_position_range": {
             "min": 10,
             "max": 13
