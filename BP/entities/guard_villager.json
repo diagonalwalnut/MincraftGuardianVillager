@@ -81,7 +81,40 @@
           "priority": 2,
           "attack_interval_min": 1.0,
           "attack_interval_max": 3.0,
-          "attack_radius": 15
+          "attack_radius": 14
+        },
+        "minecraft:behavior.avoid_mob_type": {
+          "priority": 1,
+          "probability_per_strength": 1.0,
+          "max_flee": 8,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "monster"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "not",
+                    "value": "creeper"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "not",
+                    "value": "enderman"
+                  }
+                ]
+              },
+              "max_dist": 10,
+              "walk_speed_multiplier": 1.0,
+              "sprint_speed_multiplier": 1.15
+            }
+          ]
         }
       }
     },

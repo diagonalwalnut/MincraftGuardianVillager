@@ -6,7 +6,7 @@ An armed villager that guards villages. Works on Bedrock for Windows, consoles, 
 
 - **Spawning:** a Guard Villager spawn egg (unlimited), and natural spawning near villages (max 2 natural guards per village).
 - **Gear:** randomly spawns with a sword/axe or a bow, random armor pieces (leather up to iron), and melee guards sometimes carry a shield. Gear never wears out and is never dropped.
-- **Combat:** attacks every hostile mob except creepers (also ignores endermen, wardens and withers so it doesn't get itself killed). Zombies, skeletons and other mobs that hunt villagers or iron golems hunt it back. Defends villagers from players like an iron golem. Bow guards slowly step backwards from mobs that get close (still facing and shooting them, via a small script nudge); sword and axe guards charge in.
+- **Combat:** attacks every hostile mob except creepers (also ignores endermen, wardens and withers so it doesn't get itself killed). Zombies, skeletons and other mobs that hunt villagers or iron golems hunt it back. Defends villagers from players like an iron golem. Bow guards retreat from hostile mobs that come within about 10 blocks (vanilla avoid-mob behavior) and shoot from range up to 14 blocks; sword and axe guards charge in.
 - **Strength:** 33 health and 2.33-7 melee damage (a third less than the first version, about a third of an iron golem). Arrows use normal arrow damage.
 - **Territory:** village dweller/defender like an iron golem, patrols through the village all day, wanders within a 32-block home radius, and returns to it.
 - **Healing:** eats bread from its own small inventory when hurt, and players can feed it bread. No commands, no trading, no follow.

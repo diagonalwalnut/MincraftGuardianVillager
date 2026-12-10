@@ -35,7 +35,6 @@
           "look_at_target_controller",
           "move_controller",
           "riding_controller",
-          "holding_controller",
           "bob_controller",
           {
             "guard_swing_controller": "!variable.is_bow"
@@ -53,13 +52,11 @@
         "riding.arms": "animation.humanoid.riding.arms",
         "riding.legs": "animation.humanoid.riding.legs",
         "riding.body": "animation.humanoid.riding.body",
-        "holding": "animation.humanoid.holding",
         "bob": "animation.humanoid.bob",
         "bow_and_arrow": "animation.humanoid.bow_and_arrow",
         "look_at_target_controller": "controller.animation.humanoid.look_at_target",
         "move_controller": "controller.animation.humanoid.move",
         "riding_controller": "controller.animation.humanoid.riding",
-        "holding_controller": "controller.animation.humanoid.holding",
         "bob_controller": "controller.animation.humanoid.bob",
         "bow_and_arrow_controller": "controller.animation.humanoid.bow_and_arrow",
         "guard_swing": "animation.guard_villager.melee_swing",
