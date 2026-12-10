@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "Guard Villager (Resources)",
-    "description": "Version 1.6.0. Models, textures and sounds for the Guard Villager add-on.",
+    "description": "Version 1.7.0. Models, textures and sounds for the Guard Villager add-on.",
     "uuid": "b2c675db-862e-44e3-b1a7-c0c2abef7558",
     "version": [
       1,
-      6,
+      7,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "a02b29bb-b62e-4b02-8ec4-6d2311fa7d7c",
       "version": [
         1,
-        6,
+        7,
         0
       ]
     }

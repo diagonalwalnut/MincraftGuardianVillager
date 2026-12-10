@@ -78,15 +78,15 @@
           "def": "minecraft:arrow"
         },
         "minecraft:behavior.ranged_attack": {
-          "priority": 3,
+          "priority": 2,
           "attack_interval_min": 1.0,
           "attack_interval_max": 3.0,
           "attack_radius": 14
         },
         "minecraft:behavior.avoid_mob_type": {
-          "priority": 2,
+          "priority": 1,
           "probability_per_strength": 1.0,
-          "max_flee": 6,
+          "max_flee": 10,
           "entity_types": [
             {
               "filters": {
@@ -115,33 +115,6 @@
               "sprint_speed_multiplier": 1.5
             }
           ]
-        },
-        "minecraft:behavior.move_around_target": {
-          "priority": 1,
-          "movement_speed": 1.05,
-          "destination_position_range": {
-            "min": 10,
-            "max": 13
-          },
-          "destination_pos_spread_degrees": 60,
-          "height_difference_limit": 6,
-          "horizontal_search_distance": 8,
-          "vertical_search_distance": 4,
-          "filters": {
-            "all_of": [
-              {
-                "test": "on_ground",
-                "subject": "self",
-                "value": true
-              },
-              {
-                "test": "target_distance",
-                "subject": "self",
-                "operator": "<",
-                "value": 9
-              }
-            ]
-          }
         }
       }
     },
