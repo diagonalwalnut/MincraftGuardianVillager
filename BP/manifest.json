@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "Guard Villager (Behavior)",
-    "description": "Version 1.4.0. Armed guard villagers that defend villages. Requires the Guard Villager resource pack.",
+    "description": "Version 1.5.0. Armed guard villagers that defend villages. Requires the Guard Villager resource pack.",
     "uuid": "f7071c82-799a-47ad-b6af-75e263eff69d",
     "version": [
       1,
-      4,
+      5,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "10937e12-213a-418f-a4bd-36e6ca7d9a21",
       "version": [
         1,
-        4,
+        5,
         0
       ]
     },
@@ -32,7 +32,7 @@
       "entry": "scripts/main.js",
       "version": [
         1,
-        4,
+        5,
         0
       ]
     }
@@ -46,7 +46,7 @@
       "uuid": "b2c675db-862e-44e3-b1a7-c0c2abef7558",
       "version": [
         1,
-        4,
+        5,
         0
       ]
     }
