@@ -3,7 +3,8 @@
 //   1. starting bread + occasional shield for each guard
 //   2. self-healing by eating bread from the guard's own inventory
 //   3. approximate shield blocking
-//   4. natural village spawning with a cap of 2 natural guards per village
+//   4. archers slowly back away from close mobs while still facing and shooting them
+//   5. natural village spawning with a cap of 2 natural guards per village
 import { world, system, ItemStack } from "@minecraft/server";
 
 const GUARD_ID = "guardvillager:guard_villager";
@@ -22,6 +23,10 @@ const HEAL_CHECK_TICKS = 40;
 const BREAD_HEAL = 10;
 const SHIELD_CHANCE = 0.35;
 const SHIELD_BLOCK_CHANCE = 0.35;
+
+const ARCHER_RETREAT_TICKS = 3;
+const ARCHER_RETREAT_RANGE = 6; // back away from hostile mobs closer than this
+const ARCHER_RETREAT_SPEED = 0.05; // impulse per step (slow walk)
 
 function safe(fn) {
   try {
@@ -116,6 +121,49 @@ world.afterEvents.entityHurt.subscribe((ev) => {
     guard.dimension.playSound("item.shield.block", guard.location);
   });
 });
+
+// Archers: slowly step back from close hostile mobs without turning away (the bow AI keeps facing and shooting).
+system.runInterval(() => {
+  for (const name of DIMENSIONS) {
+    const dimension = safe(() => world.getDimension(name));
+    if (!dimension) continue;
+    for (const guard of getGuards(dimension)) {
+      safe(() => {
+        if (mainhandId(guard) !== "minecraft:bow") return;
+        if (!guard.isOnGround) return;
+        const threats = dimension.getEntities({
+          families: ["monster"],
+          excludeFamilies: ["creeper", "enderman"],
+          location: guard.location,
+          maxDistance: ARCHER_RETREAT_RANGE,
+        });
+        let nearest;
+        let best = Infinity;
+        for (const t of threats) {
+          const dx = guard.location.x - t.location.x;
+          const dz = guard.location.z - t.location.z;
+          const d = dx * dx + dz * dz;
+          if (d < best) {
+            best = d;
+            nearest = { dx, dz, d };
+          }
+        }
+        if (!nearest || nearest.d < 0.0001) return;
+        const len = Math.sqrt(nearest.d);
+        const ux = nearest.dx / len;
+        const uz = nearest.dz / len;
+        // Don't back off a ledge: need solid ground one block behind.
+        const behind = dimension.getBlock({
+          x: guard.location.x + ux * 1.2,
+          y: guard.location.y - 0.5,
+          z: guard.location.z + uz * 1.2,
+        });
+        if (!behind || behind.isAir || behind.isLiquid) return;
+        guard.applyImpulse({ x: ux * ARCHER_RETREAT_SPEED, y: 0, z: uz * ARCHER_RETREAT_SPEED });
+      });
+    }
+  }
+}, ARCHER_RETREAT_TICKS);
 
 // Natural spawning: near villagers, top up to MAX_NATURAL_PER_VILLAGE tagged guards.
 function findVillagers(dimension, location) {
