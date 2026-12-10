@@ -20,7 +20,7 @@
             { "slot": "slot.armor.feet", "drop_chance": 0 }
           ]
         },
-        "minecraft:behavior.melee_box_attack": {
+        "minecraft:behavior.melee_attack": {
           "priority": 2,
           "track_target": true,
           "speed_multiplier": 1.0
@@ -53,8 +53,8 @@
       "minecraft:type_family": {
         "family": ["guardvillager", "villager", "irongolem", "mob"]
       },
-      "minecraft:health": { "value": 50, "max": 50 },
-      "minecraft:attack": { "damage": { "range_min": 3.5, "range_max": 10.5 } },
+      "minecraft:health": { "value": 33, "max": 33 },
+      "minecraft:attack": { "damage": { "range_min": 2.33, "range_max": 7.0 } },
       "minecraft:movement": { "value": 0.3 },
       "minecraft:knockback_resistance": { "value": 0.5 },
       "minecraft:follow_range": { "value": 32 },
