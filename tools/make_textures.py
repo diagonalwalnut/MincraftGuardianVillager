@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Regenerates the guard texture (64x64, vanilla-villager UV layout) and both pack icons. Requires Pillow."""
+"""Regenerates the two pack icons. Requires Pillow.
+
+The in-game skin is NOT generated: the entity layers the game's own villager textures by path.
+"""
 import os
 from PIL import Image, ImageDraw
 
@@ -75,7 +78,6 @@ def main():
     rect(d, 4, 26, 4, 8, PANTS)
     rect(d, 4, 32, 4, 2, BOOT)
 
-    im.save(os.path.join(ROOT, "RP/textures/entity/guard_villager/guard_villager.png"))
 
     # Pack icons: the guard's face on a navy field
     icon = Image.new("RGBA", (64, 64), NAVY)

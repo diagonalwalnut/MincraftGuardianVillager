@@ -1,0 +1,24 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.guard_villager.melee_swing": {
+      "loop": true,
+      "bones": {
+        "rightArm": {
+          "rotation": [
+            "variable.guard_arm_x - this",
+            0,
+            "-8 - this"
+          ]
+        },
+        "body": {
+          "rotation": [
+            0,
+            "variable.guard_body_y - this",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

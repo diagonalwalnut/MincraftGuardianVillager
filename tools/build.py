@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validates every JSON file and builds dist/GuardVillager.mcaddon (plus .mcpack files).
 
-Reads the version from the VERSION file and stamps it into both manifests.\nBump VERSION before every build so Minecraft shows the pack as updated.\n\nUsage: python3 tools/build.py
+Reads the version from the VERSION file and stamps it into both manifests.\nBump VERSION before every build so Minecraft sees a newer pack version. The pack names and\nfile names stay fixed; the version appears in the manifest version and the pack description.\n\nUsage: python3 tools/build.py
 """
 import json
 import os
@@ -12,6 +12,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
 PACKS = {"BP": "GuardVillager_BP", "RP": "GuardVillager_RP"}
 NAMES = {"BP": "Guard Villager (Behavior)", "RP": "Guard Villager (Resources)"}
+DESCRIPTIONS = {
+    "BP": "Armed guard villagers that defend villages. Requires the Guard Villager resource pack.",
+    "RP": "Models, textures and sounds for the Guard Villager add-on.",
+}
 
 
 def read_version():
@@ -30,7 +34,10 @@ def stamp(version_text, version):
     rp_uuid = manifests["RP"][1]["header"]["uuid"]
     for pack, (path, m) in manifests.items():
         m["header"]["version"] = version
-        m["header"]["name"] = f"{NAMES[pack]} v{version_text}"
+        # Keep the pack name fixed (a changed name makes Minecraft treat it as a new add-on);
+        # the version is shown in the description.
+        m["header"]["name"] = NAMES[pack]
+        m["header"]["description"] = f"Version {version_text}. {DESCRIPTIONS[pack]}"
         for mod in m["modules"]:
             mod["version"] = version
         for dep in m.get("dependencies", []):
@@ -89,10 +96,9 @@ def main():
     os.makedirs(DIST, exist_ok=True)
     for old in os.listdir(DIST):
         os.remove(os.path.join(DIST, old))
-    v = f"v{version_text}"
-    write_zip(os.path.join(DIST, f"GuardVillager_{v}.mcaddon"), PACKS)
-    write_zip(os.path.join(DIST, f"GuardVillager_BP_{v}.mcpack"), {"BP": PACKS["BP"]})
-    write_zip(os.path.join(DIST, f"GuardVillager_RP_{v}.mcpack"), {"RP": PACKS["RP"]})
+    write_zip(os.path.join(DIST, "GuardVillager.mcaddon"), PACKS)
+    write_zip(os.path.join(DIST, "GuardVillager_BP.mcpack"), {"BP": PACKS["BP"]})
+    write_zip(os.path.join(DIST, "GuardVillager_RP.mcpack"), {"RP": PACKS["RP"]})
     print("JSON valid. Built:", ", ".join(sorted(os.listdir(DIST))))
 
 

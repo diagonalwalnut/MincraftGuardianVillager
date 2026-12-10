@@ -1,10 +1,40 @@
 {
   "format_version": "1.8.0",
   "render_controllers": {
-    "controller.render.guard_villager": {
+    "controller.render.guard_villager_base": {
       "geometry": "Geometry.default",
-      "materials": [ { "*": "Material.default" } ],
-      "textures": [ "Texture.default" ]
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.base"
+      ]
+    },
+    "controller.render.guard_villager_masked": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.masked"
+        }
+      ],
+      "textures": [
+        "Texture.biome",
+        "Texture.profession"
+      ]
+    },
+    "controller.render.guard_villager_level": {
+      "rebuild_animation_matrices": true,
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.level"
+      ]
     }
   }
 }

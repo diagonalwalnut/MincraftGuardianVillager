@@ -10,11 +10,13 @@ An armed villager that guards villages. Works on Bedrock for Windows, consoles, 
 - **Strength:** 33 health and 2.33-7 melee damage (a third less than the first version, about a third of an iron golem). Arrows use normal arrow damage.
 - **Territory:** village dweller/defender like an iron golem, patrols through the village all day, wanders within a 32-block home radius, and returns to it.
 - **Healing:** eats bread from its own small inventory when hurt, and players can feed it bread. No commands, no trading, no follow.
-- **Look:** vanilla-villager proportions (bald head, brow, long nose, robe) with separate arms so weapons swing, wearing a navy guard tabard; armor and held items render on top. Melee guards swing their weapon on hits and bow guards draw the bow when shooting.
+- **Look:** the real vanilla villager model proportions and texture. The entity layers the game's own villager textures by path (base skin, plains biome layer, armorer profession and iron-level badge), so nothing is copied and it matches your game version. Arms are separate so a weapon can be held and swung. Melee guards raise the weapon arm and swing down on each hit (custom animation); bow guards use the vanilla bow-draw animation.
 
 ## Install and test
 
-1. Build the add-on (needs Python 3; Pillow only if you want to regenerate textures): `python3 tools/build.py`. This validates every JSON file and writes `dist/GuardVillager.mcaddon` (plus separate `.mcpack` files). Prebuilt files are committed in [`releases/`](releases/) (`GuardVillager.mcaddon` imports both packs; the `.mcpack` files are the packs separately). Rebuild and copy `dist/*` into `releases/` after changing anything.
+1. Build the add-on (needs Python 3; Pillow only if you want to regenerate the pack icons): `python3 tools/build.py`. This validates every JSON file and writes `dist/GuardVillager.mcaddon` (plus separate `.mcpack` files). Prebuilt files are committed in [`releases/`](releases/) (`GuardVillager.mcaddon` imports both packs; the `.mcpack` files are the packs separately). To release: bump `VERSION`, run `python3 tools/build.py` (it stamps the version into both manifests and the pack descriptions), then replace the files in `releases/` with `dist/*`.
+
+**Versioning:** the version lives in `VERSION` and is shown in each pack's description in Minecraft's pack list (*Version 1.2.0. ...*). Pack names and file names never change, because a new name makes Minecraft treat it as a different add-on. Always bump `VERSION` for a new build.
 2. **Windows:** double-click `GuardVillager.mcaddon`; Minecraft imports both packs.
 3. Create or edit a world: **Behavior Packs** and **Resource Packs** -> activate *Guard Villager*. No experiments need to be turned on. Use a world with a village (or a flat world with `/structure`/a village seed).
 4. Test: Creative inventory -> Spawn Eggs -> *Guard Villager*; or `/summon guardvillager:guard_villager`. Stand near a village for a minute or two to see natural spawns. See the checklist below.
