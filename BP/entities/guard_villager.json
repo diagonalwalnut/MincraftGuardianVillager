@@ -42,6 +42,28 @@
           "priority": 2,
           "track_target": true,
           "speed_multiplier": 1.0
+        },
+        "minecraft:behavior.defend_village_target": {
+          "priority": 1,
+          "must_reach": true,
+          "entity_types": [
+            {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "mob"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       "guardvillager:ranged": {
@@ -78,11 +100,72 @@
           "def": "minecraft:arrow"
         },
         "minecraft:behavior.ranged_attack": {
-          "priority": 3,
+          "priority": 1,
+          "attack_interval": {
+            "min": 1.0,
+            "max": 1.0
+          },
           "attack_interval_min": 1.0,
           "attack_interval_max": 1.0,
-          "attack_radius": 14,
-          "in_range_movement_mode": "hold_position"
+          "attack_range": {
+            "min": 0.0,
+            "max": 15.0
+          },
+          "attack_radius": 15
+        },
+        "minecraft:behavior.avoid_mob_type": {
+          "priority": 0,
+          "probability_per_strength": 1.0,
+          "max_flee": 9,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "monster"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "not",
+                    "value": "creeper"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "not",
+                    "value": "enderman"
+                  }
+                ]
+              },
+              "max_dist": 3,
+              "walk_speed_multiplier": 1.5,
+              "sprint_speed_multiplier": 1.5
+            }
+          ]
+        },
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 2,
+          "entity_types": {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "operator": "not",
+                  "value": "creeper"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "operator": "not",
+                  "value": "player"
+                }
+              ]
+            }
+          }
         }
       },
       "guardvillager:archer_free": {
@@ -124,7 +207,7 @@
                     "test": "target_distance",
                     "subject": "self",
                     "operator": "<=",
-                    "value": 14
+                    "value": 15
                   }
                 ]
               },
@@ -135,7 +218,7 @@
       },
       "guardvillager:archer_fleeing": {
         "minecraft:behavior.avoid_mob_type": {
-          "priority": 1,
+          "priority": 0,
           "probability_per_strength": 1.0,
           "max_flee": 9,
           "entity_types": [
@@ -206,6 +289,39 @@
         }
       },
       "guardvillager:archer_volley": {
+        "minecraft:behavior.avoid_mob_type": {
+          "priority": 0,
+          "probability_per_strength": 1.0,
+          "max_flee": 1,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "monster"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "not",
+                    "value": "creeper"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "not",
+                    "value": "enderman"
+                  }
+                ]
+              },
+              "max_dist": 0.01,
+              "walk_speed_multiplier": 1.5,
+              "sprint_speed_multiplier": 1.5
+            }
+          ]
+        },
         "minecraft:timer": {
           "time": 3.5,
           "looping": false,
@@ -322,28 +438,6 @@
             "value": "creeper"
           }
         }
-      },
-      "minecraft:behavior.defend_village_target": {
-        "priority": 1,
-        "must_reach": true,
-        "entity_types": [
-          {
-            "filters": {
-              "any_of": [
-                {
-                  "test": "is_family",
-                  "subject": "other",
-                  "value": "mob"
-                },
-                {
-                  "test": "is_family",
-                  "subject": "other",
-                  "value": "player"
-                }
-              ]
-            }
-          }
-        ]
       },
       "minecraft:behavior.nearest_attackable_target": {
         "priority": 3,
