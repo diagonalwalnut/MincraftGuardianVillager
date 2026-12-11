@@ -41,7 +41,7 @@
         "minecraft:behavior.melee_attack": {
           "priority": 2,
           "track_target": true,
-          "speed_multiplier": 1.5
+          "speed_multiplier": 1.0
         }
       },
       "guardvillager:ranged": {
@@ -78,15 +78,66 @@
           "def": "minecraft:arrow"
         },
         "minecraft:behavior.ranged_attack": {
-          "priority": 2,
+          "priority": 3,
           "attack_interval_min": 1.0,
-          "attack_interval_max": 3.0,
-          "attack_radius": 14
-        },
+          "attack_interval_max": 1.0,
+          "attack_radius": 14,
+          "in_range_movement_mode": "hold_position"
+        }
+      },
+      "guardvillager:archer_free": {
+        "minecraft:environment_sensor": {
+          "triggers": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_target",
+                    "subject": "self",
+                    "value": true
+                  },
+                  {
+                    "test": "target_distance",
+                    "subject": "self",
+                    "operator": "<",
+                    "value": 3
+                  }
+                ]
+              },
+              "event": "guardvillager:begin_flee"
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_target",
+                    "subject": "self",
+                    "value": true
+                  },
+                  {
+                    "test": "target_distance",
+                    "subject": "self",
+                    "operator": ">=",
+                    "value": 3
+                  },
+                  {
+                    "test": "target_distance",
+                    "subject": "self",
+                    "operator": "<=",
+                    "value": 14
+                  }
+                ]
+              },
+              "event": "guardvillager:begin_volley"
+            }
+          ]
+        }
+      },
+      "guardvillager:archer_fleeing": {
         "minecraft:behavior.avoid_mob_type": {
           "priority": 1,
           "probability_per_strength": 1.0,
-          "max_flee": 10,
+          "max_flee": 9,
           "entity_types": [
             {
               "filters": {
@@ -110,9 +161,67 @@
                   }
                 ]
               },
-              "max_dist": 3,
+              "max_dist": 9,
               "walk_speed_multiplier": 1.5,
               "sprint_speed_multiplier": 1.5
+            }
+          ]
+        },
+        "minecraft:environment_sensor": {
+          "triggers": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_target",
+                    "subject": "self",
+                    "value": true
+                  },
+                  {
+                    "test": "target_distance",
+                    "subject": "self",
+                    "operator": ">=",
+                    "value": 9
+                  }
+                ]
+              },
+              "event": "guardvillager:begin_volley"
+            },
+            {
+              "filters": {
+                "test": "has_target",
+                "subject": "self",
+                "value": false
+              },
+              "event": "guardvillager:to_free"
+            }
+          ]
+        },
+        "minecraft:timer": {
+          "time": 6.0,
+          "looping": false,
+          "time_down_event": {
+            "event": "guardvillager:begin_volley"
+          }
+        }
+      },
+      "guardvillager:archer_volley": {
+        "minecraft:timer": {
+          "time": 3.5,
+          "looping": false,
+          "time_down_event": {
+            "event": "guardvillager:to_free"
+          }
+        },
+        "minecraft:environment_sensor": {
+          "triggers": [
+            {
+              "filters": {
+                "test": "has_target",
+                "subject": "self",
+                "value": false
+              },
+              "event": "guardvillager:to_free"
             }
           ]
         }
@@ -320,11 +429,51 @@
             "weight": 35,
             "add": {
               "component_groups": [
-                "guardvillager:ranged"
+                "guardvillager:ranged",
+                "guardvillager:archer_free"
               ]
             }
           }
         ]
+      },
+      "guardvillager:begin_flee": {
+        "remove": {
+          "component_groups": [
+            "guardvillager:archer_free",
+            "guardvillager:archer_volley"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "guardvillager:archer_fleeing"
+          ]
+        }
+      },
+      "guardvillager:begin_volley": {
+        "remove": {
+          "component_groups": [
+            "guardvillager:archer_free",
+            "guardvillager:archer_fleeing"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "guardvillager:archer_volley"
+          ]
+        }
+      },
+      "guardvillager:to_free": {
+        "remove": {
+          "component_groups": [
+            "guardvillager:archer_fleeing",
+            "guardvillager:archer_volley"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "guardvillager:archer_free"
+          ]
+        }
       }
     }
   }
