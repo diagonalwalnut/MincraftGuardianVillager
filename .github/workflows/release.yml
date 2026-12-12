@@ -1,0 +1,63 @@
+name: Release
+
+# On every merge to main, publish a GitHub Release for the version in VERSION
+# (skipped if that version was already released). The fixed-name asset
+# GuardVillager.mcaddon makes this link always serve the newest build:
+# https://github.com/diagonalwalnut/MincraftGuardianVillager/releases/latest/download/GuardVillager.mcaddon
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: v
+        run: |
+          version="$(tr -d '[:space:]' < VERSION)"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if already released
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ steps.v.outputs.tag }}" > /dev/null 2>&1; then
+            echo "Release ${{ steps.v.outputs.tag }} already exists; bump VERSION to publish a new one."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.skip != 'true'
+        with:
+          python-version: '3.12'
+
+      - name: Build
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          python3 tools/build.py
+          cp "dist/GuardVillager_${{ steps.v.outputs.tag }}.mcaddon" dist/GuardVillager.mcaddon
+          ls -l dist
+
+      - name: Publish release
+        if: steps.check.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.v.outputs.tag }}" dist/* \
+            --target "${{ github.sha }}" \
+            --title "Guard Villager ${{ steps.v.outputs.tag }}" \
+            --generate-notes \
+            --latest
