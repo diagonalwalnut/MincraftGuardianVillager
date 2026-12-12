@@ -1,0 +1,39 @@
+name: Release
+
+# Publishes a GitHub Release whenever the VERSION file changes on main.
+# Attaches the versioned files from releases/ plus a fixed-name copy
+# (GuardVillager.mcaddon) so this URL never changes:
+# https://github.com/diagonalwalnut/MincraftGuardianVillager/releases/latest/download/GuardVillager.mcaddon
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION="$(tr -d '[:space:]' < VERSION)"
+          TAG="v${VERSION}"
+          ADDON="releases/GuardVillager_v${VERSION}.mcaddon"
+          test -f "$ADDON" || { echo "Missing $ADDON; run tools/build.py and commit releases/ first"; exit 1; }
+          mkdir -p out
+          cp releases/*_v"${VERSION}".* out/
+          cp "$ADDON" out/GuardVillager.mcaddon
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/* --clobber
+          else
+            gh release create "$TAG" out/* --title "Guard Villager ${TAG}" \
+              --notes "Guard Villager add-on ${TAG}. Download GuardVillager.mcaddon and open it to import into Minecraft Bedrock." \
+              --latest
+          fi
